@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Required to send SMS messages -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+
+    <!-- Required to restore alarms after device reboot -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Required for exact alarms on Android 12+ (API 31+).
+         Users must grant this via Settings > Apps > Special app access > Alarms & reminders.
+         On Android 13+ (API 33) the SCHEDULE_EXACT_ALARM permission requires a specific
+         privilege or the user must explicitly grant it. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <!-- USE_EXACT_ALARM is for apps that legitimately need exact alarms (calendar/alarm apps).
+         This is an alternative to SCHEDULE_EXACT_ALARM that doesn't require user approval
+         but requires justification in Play Store (not applicable here since this is sideloaded).
+         We include SCHEDULE_EXACT_ALARM and handle the case where it's not granted. -->
+
+    <!-- Vibration is used for notification feedback (no permission actually needed for this) -->
+
+    <!-- Post notifications on Android 13+ -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- SMS feature declaration (optional but good practice) -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <application
+        android:name=".ScheduledSmsApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ScheduledSMS">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Receiver triggered when a scheduled alarm fires -->
+        <receiver
+            android:name=".alarm.AlarmReceiver"
+            android:exported="false" />
+
+        <!-- Receiver triggered after device boot to restore alarms -->
+        <receiver
+            android:name=".alarm.BootReceiver"
+            android:exported="true"
+            android:permission="android.permission.RECEIVE_BOOT_COMPLETED">
+            <intent-filter android:priority="999">
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Receiver for time/timezone changes to reschedule alarms correctly -->
+        <receiver
+            android:name=".alarm.TimeChangeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

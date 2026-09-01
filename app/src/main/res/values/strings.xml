@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Scheduled SMS</string>
+    <string name="nav_home">Scheduled</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="create_schedule">Create Schedule</string>
+    <string name="edit_schedule">Edit Schedule</string>
+    <string name="no_schedules">No scheduled messages yet.\nTap + to create one.</string>
+    <string name="no_history">No message history yet.</string>
+    <string name="recipient_label">Recipient Phone Number</string>
+    <string name="message_label">Message</string>
+    <string name="date_label">Date</string>
+    <string name="time_label">Time</string>
+    <string name="one_time">One Time</string>
+    <string name="recurring">Recurring</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm_delete">Delete this schedule?</string>
+    <string name="confirm_delete_message">This action cannot be undone. All history for this schedule will be kept.</string>
+    <string name="sms_permission_rationale">Scheduled SMS needs the Send SMS permission to send your scheduled messages automatically.</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="exact_alarm_required">Exact alarm access is required for precise message delivery. Please grant it in Settings.</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="battery_optimization_notice">Battery optimization may delay or prevent scheduled messages. Consider exempting this app.</string>
+    <string name="schedule_saved">Schedule saved</string>
+    <string name="schedule_deleted">Schedule deleted</string>
+    <string name="enabled">Enabled</string>
+    <string name="disabled">Disabled</string>
+    <string name="next_run">Next run</string>
+    <string name="last_run">Last run</string>
+    <string name="status">Status</string>
+    <string name="history">History</string>
+    <string name="error_details">Error details</string>
+    <string name="chars_remaining">%d characters remaining (%d SMS parts)</string>
+</resources>
