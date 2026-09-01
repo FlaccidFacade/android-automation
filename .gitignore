@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+build/
+**/build/
+*.class
+
+# IntelliJ/Android Studio
+*.iml
+.idea/
+*.iws
+*.ipr
+out/
+
+# Android
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Keystore (never commit signing keys)
+*.jks
+*.keystore
+keystore.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated
+generated/
